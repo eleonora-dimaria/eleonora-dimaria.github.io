@@ -65,7 +65,6 @@
    "description": "Multidisciplinary designer and social media designer working across brand identity, social media, editorial and web design, and illustration, with experience in creative project management.",
    "url": "https://eleonora-dimaria.github.io/",
    "image": "https://eleonora-dimaria.github.io/img/about/headshot.webp",
-   "email": "mailto:eleonoradimaria99@gmail.com",
    "sameAs": [
     "https://www.linkedin.com/in/eleonoradimaria"
    ],
@@ -720,11 +719,11 @@ body.case-open .stack,body.case-open .site-footer{display:none}
 
 /* ===== Logo (SVG) al posto del nome: stessa larghezza che occupava il testo, in base allo spazio disponibile ===== */
 .brand{display:block;flex:0 0 auto;line-height:0;letter-spacing:normal;transform-origin:left center;transition:transform .3s ease}
-.brand img{display:block;height:auto;width:calc(clamp(11px,1.25vw,16px) * 21.8)}
+.brand img{display:block;height:auto;width:calc(clamp(11px,1.25vw,16px) * 17)}
 @media (hover:hover){.brand:hover{letter-spacing:normal;transform:scale(1.04)}}
 .brand:focus-visible{letter-spacing:normal;outline:3px solid #1b6fd1;outline-offset:6px}
-@media (max-width:480px){.brand img{width:146px}}
-@media (max-width:330px){.brand img{width:68px}}
+@media (max-width:480px){.brand img{width:132px}}
+@media (max-width:330px){.brand img{width:58px}}
 
 /* ===== Lightbox: frecce e contatore per i caroselli (gruppi data-group) ===== */
 .lb-nav{position:fixed;top:50%;translate:0 -50%;z-index:2;width:44px;height:44px;padding:0;border-radius:50%;border:0;background:var(--wine);cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .2s,transform .2s}
@@ -985,7 +984,7 @@ body.about-open .stack,body.about-open .site-footer{display:none}
 </head>
 <body>
 <header class="site-header">
-  <a class="brand" href="#"><picture><source media="(max-width:330px)" srcset="img/logo/edm.svg"><source media="(max-width:480px)" srcset="img/logo/eleonora-di-maria.svg"><img src="img/logo/eleonora-di-maria-portfolio.svg" alt="Eleonora Di Maria – Portfolio" width="1153" height="120" decoding="async"></picture></a>
+  <a class="brand" href="#"><picture><source media="(max-width:330px)" srcset="img/logo/edm-v2.svg"><source media="(max-width:480px)" srcset="img/logo/eleonora-di-maria-nome-v2.svg"><img src="img/logo/eleonora-di-maria-portfolio-v2.svg" alt="Eleonora Di Maria – Portfolio" width="487" height="66" decoding="async"></picture></a>
   <button class="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menu">
     <span></span><span></span><span></span>
   </button>
@@ -995,11 +994,11 @@ body.about-open .stack,body.about-open .site-footer{display:none}
     <span class="contact-wrap">
       <a href="#contact" class="contact-link" role="button" aria-haspopup="true" aria-expanded="false" aria-controls="contact-bubble">Contact</a>
       <span class="contact-bubble" id="contact-bubble">
-        <a class="cb-mail" href="mailto:eleonoradimaria99@gmail.com" aria-label="Email me: eleonoradimaria99@gmail.com">
+        <a class="cb-mail" href="#contact" data-u="eleonoradimaria99" data-d="gmail.com" aria-label="Email me">
           <span class="cb-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7.5 8 6 8-6"/></svg></span>
-          <span class="cb-txt"><span class="cb-label">Say hi!</span><span class="cb-addr">eleonoradimaria99@gmail.com</span></span>
+          <span class="cb-txt"><span class="cb-label">Say hi!</span><span class="cb-addr">eleonoradimaria99 [at] gmail [dot] com</span></span>
         </a>
-        <button class="cb-copy" type="button" data-email="eleonoradimaria99@gmail.com" aria-label="Copy email address">
+        <button class="cb-copy" type="button" aria-label="Copy email address">
           <svg class="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5 15V6.5A2.5 2.5 0 0 1 7.5 4H15"/></svg>
           <svg class="i-ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>
           <span>Copy</span>
@@ -1297,10 +1296,12 @@ body.about-open .stack,body.about-open .site-footer{display:none}
   link.addEventListener('click',function(e){e.preventDefault();set(!wrap.classList.contains('open'));});
   document.addEventListener('click',function(e){if(!wrap.contains(e.target))set(false);});
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&wrap.classList.contains('open')){set(false);link.focus();}});
+  var mail=wrap.querySelector('a.cb-mail[data-u]'),addr='';
+  if(mail){addr=mail.getAttribute('data-u')+'@'+mail.getAttribute('data-d');mail.href='mailto:'+addr;mail.setAttribute('aria-label','Email me: '+addr);var ad=mail.querySelector('.cb-addr');if(ad)ad.textContent=addr;}
   var cp=wrap.querySelector('.cb-copy'),st=document.getElementById('cb-status'),tm;
   if(cp){cp.addEventListener('click',function(e){
     e.preventDefault();e.stopPropagation();
-    var txt=cp.getAttribute('data-email'),lab=cp.querySelector('span');
+    var txt=addr,lab=cp.querySelector('span');
     function ok(){cp.classList.add('done');if(lab)lab.textContent='Copied';cp.setAttribute('aria-label','Email address copied');if(st)st.textContent='Email address copied to clipboard';
       clearTimeout(tm);tm=setTimeout(function(){cp.classList.remove('done');if(lab)lab.textContent='Copy';cp.setAttribute('aria-label',"Copy email address");if(st)st.textContent='';},2000);}
     function fb(){var t=document.createElement('textarea');t.value=txt;t.setAttribute('readonly','');t.style.cssText='position:fixed;opacity:0;top:0;left:0';document.body.appendChild(t);t.select();try{document.execCommand('copy');ok();}catch(_){}document.body.removeChild(t);}
